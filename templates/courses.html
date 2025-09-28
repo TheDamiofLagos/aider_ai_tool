@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Courses - Learning Platform{% endblock %}
+
+{% block content %}
+<h1>Available Courses</h1>
+<p class="lead">Choose from our selection of courses to start learning.</p>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ course[1] }}</h5>
+                <p class="card-text">{{ course[2] }}</p>
+                <p class="text-muted">Instructor: {{ course[4] }}</p>
+            </div>
+            <div class="card-footer">
+                {% if session.user_id %}
+                    <a href="{{ url_for('course_detail', course_id=course[0]) }}" class="btn btn-primary">View Course</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary">Login to View</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not courses %}
+<div class="alert alert-info">
+    <h4>No courses available</h4>
+    <p>Check back later for new courses!</p>
+</div>
+{% endif %}
+{% endblock %}

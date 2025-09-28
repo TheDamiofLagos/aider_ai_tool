@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Learning Platform{% endblock %}
+
+{% block content %}
+<div class="jumbotron bg-light p-5 rounded">
+    <h1 class="display-4">Welcome to Learning Platform</h1>
+    <p class="lead">Expand your knowledge with our comprehensive online courses.</p>
+    <hr class="my-4">
+    <p>Join thousands of learners and start your educational journey today.</p>
+    {% if not session.user_id %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}" role="button">Get Started</a>
+        <a class="btn btn-outline-primary btn-lg" href="{{ url_for('courses') }}" role="button">Browse Courses</a>
+    {% else %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('courses') }}" role="button">View Courses</a>
+    {% endif %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <h3>Expert Instructors</h3>
+        <p>Learn from industry professionals and experienced educators.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Flexible Learning</h3>
+        <p>Study at your own pace, anytime and anywhere.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Practical Skills</h3>
+        <p>Gain hands-on experience with real-world projects.</p>
+    </div>
+</div>
+{% endblock %}
